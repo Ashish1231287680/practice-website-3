@@ -1,0 +1,136 @@
+<!DOCTYPE html> 
+<html>
+<head>
+	<title> Project 3 </title> 
+	<meta name="viewport" content="width=device-width , initial-scale=1.0">
+<style>
+	body{
+		font-family:Arial;
+		background-color:#f2f2f2;
+	}
+	
+	@media(max-width:768px){
+		body{
+			font-size:14px;
+		}
+	}
+	
+	form{
+		background:white;
+		padding:20px;
+		border-radius:10px;
+		width:90%;
+		max-width:400px;
+		margin:auto;
+		box-shadow:0 0 10px gray;
+	}
+	
+	input, select{
+		width:100%;
+		padding:8px;
+		margin-top:5px;
+	}
+	
+	input[type="submit"]{
+		background:green;
+		color:white;
+		border:none;
+		cursor:pointer;
+	}
+	
+	input[type="submit"]:hover {
+		background:darkgreen;
+	}
+	
+	input[type="reset"]{
+		background:red;
+		color:white;
+		border:none;
+		cursor:pointer;
+		margin-top:10px;
+	}
+	
+	input[type="reset"]:hover{
+		background:darkred;
+	}
+	
+	#output{
+		margin-top:20px;
+		background:white;
+		padding:10px;
+		border-radius:5px;
+		box-shadow:0 0 5px gray;
+	}
+	
+	legend{
+		font-weight:bold;
+	}
+</style>
+</head> 
+<body>
+<div style="text-align:center;">
+<form onsubmit="return validateForm()" onreset="clearOutput()">
+	<fieldset>
+		<legend>Registration form</legend>
+		<label for="name">Name:</label>
+		<input id="name" type="text" placeholder="Enter your Name" required>
+		<br> <br>
+		
+		<label>E-mail:</label>
+		<input id="email" type="email" placeholder="Enter your E-mail" required>
+		<br> <br>
+		
+		<label>Course:</label>
+		<select>
+			<option>O Level</option> 
+			<option>CCC</option> 
+		</select>
+		<br> <br>
+		
+		<label>Upload File</label>
+		<input type="file">
+		<br> <br> 
+		
+		<input type="submit">
+		<input type="reset">
+		<br> <br>
+			
+	</fieldset>
+</form>
+<p id="output"></p>
+</div>
+<script>
+
+function validateForm(){
+	let name=document.getElementById("name").value;
+	let email=document.getElementById("email").value;
+	
+	if(name==""){
+		alert("Name is required");
+		return false;
+	}
+		
+	if(email==""){
+		alert("Email is required");
+		return false;
+	}else{
+		alert("Form Submitted");
+		
+		let students=["Ashish","Rahul"];
+		students.push(name);
+		
+		let text="";
+		for(let i=0; i<students.length; i++){
+			text +=students[i]+"<br>";
+		}
+		document.getElementById("output").innerHTML=text;
+		return false;
+	}
+}
+
+function clearOutput(){
+	document.getElementById("output").innerHTML="";
+}
+</script>
+</body>
+</html> 
